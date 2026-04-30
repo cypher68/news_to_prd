@@ -5,7 +5,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "analyst"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
 
   # CRITICAL: Limit tool calls
   max_iterations: 3

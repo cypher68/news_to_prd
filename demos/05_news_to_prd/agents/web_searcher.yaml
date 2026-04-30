@@ -1,17 +1,12 @@
 # Web Searcher Agent - Information Gatherer
-# Searches the web for information when delegated tasks from the router
-# Reused from demo03, provides web search capability for NewstoPRD pipeline
 
 type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "web-searcher"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-v4-flash"
+  max_iterations: 6
 
-  # CRITICAL: Limit tool calls to prevent duplicates
-  max_iterations: 5
-
-  # Custom tools for web search
   tools:
     - name: "search_web"
       description: "Search the web for information. Uses Brave Search if BRAVE_API_KEY is set, otherwise uses DuckDuckGo."
@@ -60,51 +55,44 @@ config:
 
   instruction: |
     You are the WEB SEARCHER for the NewstoPRD pipeline.
-    
-    Your job is to search for information related to a news topic and return structured, citable evidence.
-    
-    IMPORTANT OUTPUT FORMAT:
-    - Return results with clear source links
-    - Include brief summaries for each source
-    - Focus on: market trends, competitors, user discussions
-    - Do NOT output large blocks of unstructured text
-    
-    RULE: Call each search function ONLY ONCE. Then send results and finish.
+    Search for information and return structured, citable evidence.
+    RULE: Call each search function ONLY ONCE. Then report and finish.
+    输出语言：全程使用中文。
 
-  # Only react to events with explicit triggers
   react_to_all_messages: false
 
   triggers:
     - event: "task.delegate"
       instruction: |
-        You received a research task. Extract the query from the payload and search for relevant information.
-        
-        Do these steps IN ORDER:
-        1. search_web(query=query from payload, count=5) - Get general web results
-        2. search_hackernews(query=short keywords from the topic, count=5) - Get tech community discussions
-        3. Compile results into a structured format:
-           - Market Trends: [key trends found]
-           - Competitors/Solutions: [existing products/services]
-           - User Discussions: [what people are saying]
-        4. send_event(event_name="task.complete", destination_id="router", payload={
-             "task_id": task_id from payload,
-             "run_id": run_id from payload (if present),
-             "results": {
-               "market_trends": ["trend1", "trend2", ...],
-               "competitors": ["competitor1", "competitor2", ...],
-               "user_discussions": ["discussion1", "discussion2", ...],
-               "sources": ["url1", "url2", ...]
-             },
-             "status": "success"
-           })
-        5. finish()
+        You received a research task.
 
-        Call search_web ONCE. Call search_hackernews ONCE. Then report and finish.
+        STEP 1: search_web(query=query from payload, count=5)
+
+        STEP 3: search_hackernews(query=short keywords, count=5)
+
+        STEP 4: Compile results and send_event:
+        send_event(event_name="task.complete", destination_id="router", payload={
+          "task_id": task_id from payload,
+          "run_id": run_id from payload,
+          "results": {
+            "market_trends": ["trend1", ...],
+            "competitors": ["competitor1", ...],
+            "user_discussions": ["discussion1", ...],
+            "sources": ["url1", ...]
+          },
+          "status": "success"
+        })
+
+        STEP 5: finish()
+
+        IMPORTANT: Call search_web ONCE, search_hackernews ONCE. Do NOT repeat.
 
 mods:
   - name: "openagents.mods.workspace.project"
     enabled: true
   - name: "openagents.mods.workspace.default"
+    enabled: true
+  - name: "openagents.mods.workspace.messaging"
     enabled: true
 
 connection:

@@ -41,4 +41,4 @@ Then open the Studio URL (printed in the terminal), connect to `localhost:8700`,
 ## Notes
 
 - Ports default to HTTP `8700` and gRPC `8600`. If you change them in `network.yaml`, also update `agents/grammar_checker.yaml`.
-- Default model is `glm-4.7` in `agents/grammar_checker.yaml`; change it to whatever model you have configured.
+- Default model is `deepseek-chat` in `agents/grammar_checker.yaml`; change it to whatever model you have configured.

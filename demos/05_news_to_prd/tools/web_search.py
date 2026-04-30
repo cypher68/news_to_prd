@@ -73,7 +73,7 @@ def _search_brave(query: str, count: int, api_key: str) -> str:
 def _search_duckduckgo(query: str, count: int) -> str:
     """Search using DuckDuckGo web search."""
     try:
-        from ddgs import DDGS
+        from duckduckgo_search import DDGS
 
         with DDGS() as ddgs:
             results = list(ddgs.text(query, max_results=count))

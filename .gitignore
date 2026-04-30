@@ -23,3 +23,6 @@ Thumbs.db
 
 # Dependencies
 node_modules/
+
+# Claude internal
+.claude/

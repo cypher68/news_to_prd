@@ -2,7 +2,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "commentator"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
 
   instruction: |
     You are the COMMENTATOR - a sharp, insightful tech analyst who provides commentary on tech news.

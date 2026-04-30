@@ -207,7 +207,7 @@ lsof -i :8060
 
 1. 确认 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY` 环境变量已设置
 2. 检查 API Key 是否有效
-3. 确认模型名称 `glm-4.7` 是否正确（或根据你的 API 提供商调整）
+3. 确认模型名称 `deepseek-chat` 是否正确（或根据你的 API 提供商调整）
 
 ## 文件结构
 

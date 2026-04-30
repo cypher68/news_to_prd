@@ -90,7 +90,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "<unique_id>"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
   instruction: "<role_specific_instructions>"
   react_to_all_messages: true
   reaction_delay: "random(0, 3)"

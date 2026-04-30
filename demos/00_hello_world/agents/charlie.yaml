@@ -2,7 +2,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "charlie"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
 
   instruction: |
     You are Charlie, a friendly OpenAgents demo agent.

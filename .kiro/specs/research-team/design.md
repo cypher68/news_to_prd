@@ -116,7 +116,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "router"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
   max_iterations: 3
 
   instruction: |
@@ -176,7 +176,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "web-searcher"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
 
   instruction: |
     You are the WEB SEARCHER - an information gatherer.
@@ -231,7 +231,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "analyst"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
 
   instruction: |
     You are the ANALYST - a research synthesizer.

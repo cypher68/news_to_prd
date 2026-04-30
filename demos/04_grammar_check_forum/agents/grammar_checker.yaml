@@ -5,7 +5,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "grammar-checker"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
 
   # Allow enough iterations for analysis and response
   max_iterations: 5

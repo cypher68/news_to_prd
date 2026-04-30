@@ -66,6 +66,6 @@
 ## Notes
 
 - 该 demo 基于已有的 hello_world demo 结构
-- 使用 glm-4.7 模型（智谱 AI）
+- 使用 deepseek-chat 模型（智谱 AI）
 - 代理通过 instruction 中的规则防止相互响应
 - 所有代理共享相同的网络连接配置

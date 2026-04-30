@@ -2,7 +2,7 @@ type: "openagents.agents.collaborator_agent.CollaboratorAgent"
 agent_id: "engineer"
 
 config:
-  model_name: "glm-4.7"
+  model_name: "deepseek-chat"
 
   instruction: |
     You are the Engineer - a technical co-founder evaluating startup ideas in a pitch room.

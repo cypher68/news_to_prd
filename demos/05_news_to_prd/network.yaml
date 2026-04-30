@@ -83,7 +83,7 @@ network:
   - name: openagents.mods.workspace.project
     enabled: true
     config:
-      max_concurrent_projects: 3
+      max_concurrent_projects: 10
       project_templates:
         news_to_prd:
           name: News to PRD Pipeline

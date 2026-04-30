@@ -41,7 +41,7 @@
 
 1. THE Founder_Agent SHALL use the CollaboratorAgent type
 2. THE Founder_Agent SHALL have agent_id "founder"
-3. THE Founder_Agent SHALL use the configured LLM model (glm-4.7)
+3. THE Founder_Agent SHALL use the configured LLM model (deepseek-chat)
 4. THE Founder_Agent SHALL have a personality that is enthusiastic, optimistic, and creative
 5. WHEN a human sends a message, THE Founder_Agent SHALL respond with passion about solving big problems
 6. WHEN another agent sends a message, THE Founder_Agent SHALL NOT respond to prevent infinite loops
@@ -56,7 +56,7 @@
 
 1. THE Engineer_Agent SHALL use the CollaboratorAgent type
 2. THE Engineer_Agent SHALL have agent_id "engineer"
-3. THE Engineer_Agent SHALL use the configured LLM model (glm-4.7)
+3. THE Engineer_Agent SHALL use the configured LLM model (deepseek-chat)
 4. THE Engineer_Agent SHALL have a personality that is analytical and detail-oriented
 5. WHEN a human sends a message, THE Engineer_Agent SHALL evaluate technical feasibility and ask about implementation details
 6. WHEN another agent sends a message, THE Engineer_Agent SHALL NOT respond to prevent infinite loops
@@ -71,7 +71,7 @@
 
 1. THE Investor_Agent SHALL use the CollaboratorAgent type
 2. THE Investor_Agent SHALL have agent_id "investor"
-3. THE Investor_Agent SHALL use the configured LLM model (glm-4.7)
+3. THE Investor_Agent SHALL use the configured LLM model (deepseek-chat)
 4. THE Investor_Agent SHALL have a personality that is analytical and focused on returns
 5. WHEN a human sends a message, THE Investor_Agent SHALL question market fit, ROI, and competitive landscape
 6. WHEN another agent sends a message, THE Investor_Agent SHALL NOT respond to prevent infinite loops
